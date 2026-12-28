@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' data: blob:; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; media-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="沐光实验室的四个腰髋练习。旋转 3D 人物，拖动进度，比较正确和常见错误动作，或用自己的照片和视频在本机对照。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f6f3"><title>沐光实验室 · 动作正误对比</title>
+<link rel="icon" href="./assets/mark.svg"><link rel="stylesheet" href="./lab.css"><script defer src="./lab.js"></script>
+</head><body>
+<main id="lab" class="dual">
+<header>
+ <div class="brand"><svg viewBox="0 0 42 40" aria-hidden="true"><path d="M3 29 16 7l10 19 12-21M10 36l12-22 9 17" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linejoin="round" stroke-linecap="round"/></svg>沐光实验室</div>
+ <nav aria-label="四个练习">
+  <button data-id="1"><small>01</small>靠墙半蹲</button><button data-id="2"><small>02</small>半跪拉伸</button><button data-id="3"><small>03</small>臀桥</button><button data-id="4"><small>04</small>仰卧抬腿</button>
+ </nav>
+ <div class="tools"><a id="cinema" href="./stage.html">横屏预演</a><button id="help" title="跟练说明与资料" aria-label="跟练说明与资料" data-icon="info"></button><button id="ai" disabled><i data-icon="scan"></i>AI 对照</button></div>
+</header>
+<div id="boards">
+<section id="stage">
+ <div class="heading"><div class="overline"><b></b>骨盆控制练习<span id="order">03 / 04</span></div>
+ <h1 id="title">臀桥</h1><p id="cue"></p></div>
+ <div class="switcher group" aria-label="显示方式"><button data-mode="pair" class="on">正误对比</button><button data-mode="solo">单人练习</button></div>
+ <div id="badges"><div><b>✓</b><span id="leftTitle"></span></div><div id="badgeR"><b id="sign">×</b><span id="rightTitle"></span></div></div>
+ <button id="swap"  hidden>交换左右腿</button><div class="outfit group" aria-label="服装"><button data-look="gray"><i></i>灰衬衫</button><button data-look="sport"><i></i>运动装</button></div>
+ <canvas id="person" aria-label="可以拖动旋转、滚轮缩放的角色"></canvas>
+ <div id="overlay" hidden><canvas id="lines"></canvas><button id="grip" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="拖动关节点调整动作"><i></i></button></div>
+ <div id="waiting" role="status"><span>正在加载 3D 人物，首次打开请稍候…</span><button hidden id="retry">重新载入</button></div>
+ <div class="views"><div class="group"><button data-view="hero">斜侧</button><button data-view="side">正侧</button><button data-view="far">另一侧</button><button data-view="detail">看局部</button></div>
+ <div class="hint"><i data-icon="rotate"></i>拖动旋转 · 滚轮缩放</div>
+ <div class="icons"><button id="points" data-icon="points" aria-label="关节拖动" title="显示可拖动的关节点" aria-pressed="false"></button><button id="spin" data-icon="orbit" title="跟随动作运镜，拖动画面接管" aria-label="自动运镜"></button><button id="reset" data-icon="reset" title="恢复视角" aria-label="恢复视角"></button><button data-big="person" data-icon="expand" title="放大人物" aria-label="放大人物"></button></div>
+ </div>
+ <div id="coach" hidden><div><small id="coachTag"></small><h2 id="coachTitle"></h2><p id="coachText"></p><button id="next">继续</button><button id="leave">退出跟练</button></div></div>
+</section>
+<aside>
+ <section id="lesson">
+  <div class="lessonRow fault"><b>哪里错</b><span id="fault"></span></div>
+  <div class="lessonRow why"><b>为什么</b><span id="why"></span></div>
+  <div class="lessonRow how"><b>怎么改</b><span id="how"></span></div>
+  <button id="fix" disabled><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-5-5 5 5-5 5"/></svg><span>看怎么改</span></button>
+ </section>
+ <section id="inside">
+  <div class="row"><h2 id="insideTitle">解剖透视</h2><div class="group layers"><button data-layer="both" class="on">综合</button><button data-layer="muscle">肌肉</button><button data-layer="bone">骨骼</button></div>
+   <button data-big="inside" data-icon="expand" aria-label="放大解剖" title="放大解剖"></button></div>
+  <canvas id="anatomy" aria-label="可独立转动的局部解剖模型"></canvas>
+  <div class="row caption"><span id="focus"></span><button id="boneReset" data-icon="reset" aria-label="重置解剖视角" title="重置解剖视角"></button></div>
+ </section>
+ <section id="compare">
+  <div class="row"><h2>动作对照</h2><div class="legend"><span>起始</span><span>当前</span></div></div>
+  <div class="measure"><canvas id="graph" aria-label="侧面关节轨迹对照"></canvas>
+   <div class="readout"><div id="metric"></div><strong id="angle"></strong><small id="from"></small></div></div>
+  <p id="check"></p>
+ </section>
+</aside>
+</div>
+<footer>
+ <button id="play" disabled aria-label="播放" title="播放或暂停"></button><button id="rate" title="切换播放速度">1×</button>
+ <div class="track"><div id="ticks"><button data-time="0">准备</button><button data-time=".5" id="peak">抬髋</button><button data-time="1">还原</button></div>
+ <input type="range" min="0" max="1000" value="500" aria-label="拖动同步调节动作进度" id="seek"></div>
+ <div id="status"></div><button id="flow" disabled><i data-icon="steps"></i><span>连续跟练</span></button>
+</footer>
+</main>
+<dialog id="guide"><form method="dialog"><button data-icon="close" aria-label="关闭"></button></form>
+<h2>骨盆控制练习</h2>
+<p>每个动作只对比一个容易忽略的地方。绿色是练习目标，橙红色是刻意放大的偏差。点「看局部」放大关键位置。拖动任一画面，两边一起转。点「看怎么改」，动作会停在关键位置，错误一侧慢慢调整到位。</p>
+<p>想跟着做时，切到「单人练习」。解剖透视始终跟随正确示范。AI 对照只比较侧面关节点，不会自动判定这四种错误。</p>
+<p>拖动人物身上的绿色亮点来下蹲、前移、抬髋或抬腿。点下方关节连线图标可以隐藏标记。也可以拖进度条，停在自己最容易失去控制的位置。右边的角度来自模型，供对照用，不需要追同一个数值。</p>
+<h3>镜头控制</h3><p>点环形箭头开启自动运镜。连续跟练会自动转到便于观察的角度，动作到位时停稳。拖动人物或用滚轮即可接管，拖绿色亮点调动作。横屏预演中可切换两种分屏。</p><h3>连续跟练</h3><p>每个动作演示两遍，半跪左右侧各一轮。换姿势时会停下等你。保持呼吸，在舒适范围内活动，感到疼痛就停止。</p>
+<ol>
+<li><a target="_blank" rel="noreferrer" href="https://www.nhs.uk/live-well/exercise/knee-exercises-for-runners/">靠墙半蹲</a>　背靠墙慢慢下滑，<a target="_blank" rel="noreferrer" href="https://www.arthritis.org/health-wellness/healthy-living/managing-pain/joint-protection/how-to-squat-correctly">脚跟不离地</a>。展臂有困难时手臂自然下垂。</li>
+<li><a target="_blank" rel="noreferrer" href="https://www.southtees.nhs.uk/resources/hip-stretch-in-half-kneeling/">半跪拉伸</a>　后膝下方可以垫软垫。<a target="_blank" rel="noreferrer" href="https://encyclopedia.nm.org/Library/HealthSheets/3%2CS%2C90819">身体保持直立，髋部轻轻前移</a>。</li>
+<li><a target="_blank" rel="noreferrer" href="https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/core-strength/art-20546851">臀桥</a>　双脚踩稳，肩背贴垫。抬到肩、髋、膝大致成线即可，<a target="_blank" rel="noreferrer" href="https://health.clevelandclinic.org/glute-bridges">避免过度拱腰</a>。</li>
+<li><a target="_blank" rel="noreferrer" href="https://plr.cht.nhs.uk/download/1314/Pilates%20Exercises%20A4#page=16">仰卧屈膝抬腿</a>　目标是双腿屈膝，两条小腿接近水平。网页演示双腿同时抬放的进阶版。初学时可先抬一条腿，再抬另一条。腰背难以稳住时，改为<a target="_blank" rel="noreferrer" href="https://www.wuth.nhs.uk/media/30877/physiotherapy-pilates-patient-information-leaflet-on-completion.pdf#page=3">单腿交替</a>。</li>
+</ol>
+<h3>AI 对照与隐私</h3><p>从正侧面拍一个动作，肩、髋、膝和脚踝都要入镜。照片和视频在本机识别，可拖动关节点纠偏。遮挡、斜拍和宽松衣物都会影响结果。导出的对照图包含原画面。</p>
+<p class="notice">解剖展示局部结构与相对运动，颜色用于区分组织。网页不能从体形判断骨盆前倾，也不能代替诊断或个体康复方案。</p>
+<div class="credit"><a href="./assets/credits.txt" target="_blank" rel="noreferrer">角色与动作资料</a><a href="./assets/anat-credits.txt" target="_blank" rel="noreferrer">解剖模型来源</a></div>
+</dialog>
+</body></html>

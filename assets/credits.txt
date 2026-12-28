@@ -1,0 +1,32 @@
+沐光实验室 · 骨盆控制练习
+
+角色改编自 kindman-boy《写实亚洲运动女性角色》，由使用者提供原始素材，已修改体型、发型、服装、材质、动作与渲染。
+https://sketchfab.com/3d-models/f3b93fb5b1ad4949b09553d3731e06ff
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+AI 试用图为项目此前的独立示范素材，与当前三维人物不是同一套图。
+三维解剖选取动作对应的局部骨骼及肌肉，来源和许可见同目录 anat-credits.txt。模型的颜色与形变用于教学示意。
+
+Three.js 0.188.0 · MIT
+https://threejs.org/
+本地许可见 three-license.txt。
+
+MediaPipe Tasks Vision 1.5.0 · Apache 2.0
+https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker/web_js
+本地许可与第三方声明见 vision-license.txt 和 vision-notice.txt。
+Pose Landmarker Full，float16 模型
+https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task
+本页用本地 WebAssembly 运行姿态分析。页面限制脚本连接到本站，阻止组件向外部发送运行统计。图片及视频由网页在内存中读取，不传到服务器。导出的 PNG 会包含原画面。点击动作参考会另开外部资料网页。
+
+01 靠墙半蹲
+https://www.nhs.uk/live-well/exercise/knee-exercises-for-runners/
+https://www.arthritis.org/health-wellness/healthy-living/managing-pain/joint-protection/how-to-squat-correctly
+02 半跪拉伸
+https://www.southtees.nhs.uk/resources/hip-stretch-in-half-kneeling/
+https://encyclopedia.nm.org/Library/HealthSheets/3%2CS%2C90819
+03 臀桥
+https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/core-strength/art-20546851
+https://health.clevelandclinic.org/glute-bridges
+04 仰卧屈膝抬腿
+https://plr.cht.nhs.uk/download/1314/Pilates%20Exercises%20A4#page=16
+https://www.wuth.nhs.uk/media/30877/physiotherapy-pilates-patient-information-leaflet-on-completion.pdf#page=3
+展臂与双腿同时抬放属于练习变式。第 02、04 项 AI 试用图的手脚位置可能与新版不同，角度比较只针对选定关节点。资料用于说明基础动作，不代表对本项目的变式或识别结果进行认证。

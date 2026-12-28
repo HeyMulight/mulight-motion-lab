@@ -1,0 +1,12 @@
+沐光实验室 · 立体解剖图
+
+模型选自 Écorché
+https://github.com/Charleeh/ecorche/tree/320805e06aee51e2e6f6b22533eb2a59d43f2d4d
+基于 BodyParts3D © The Database Center for Life Science（CC BY 4.0）和 Gauthier Kervyn 的 Z-Anatomy（CC BY-SA 4.0）。
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by-sa/4.0/
+
+沐光实验室抽取局部结构，平滑网格，重新着色，添加示意性的关节活动、体表轮廓及纤维纹理。
+此处改编的解剖模型及其可视化依 CC BY-SA 4.0 许可共享。请保留本署名并注明后续改动。
+
+橙色用于辨认所选结构，亮度不表示用力或肌电强度。选择性展示骨骼、关节和肌肉，体表、肌肉纤维方向及关节运动为示意，并非用户的身体扫描、医学测量或诊断。
