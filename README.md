@@ -1,6 +1,6 @@
 # 沐光实验室 · 3D 腰髋练习
 
-[打开互动练习](https://heymulight.github.io/mulight-motion-lab/)
+[打开互动练习](https://heymulight.com/mulight-motion-lab/)
 
 靠墙半蹲、半跪拉伸、臀桥、仰卧抬腿。拖动人物可以换角度，拖动进度条可以停在同一时刻比较两种做法。切换到「单人练习」即可跟做。
 
