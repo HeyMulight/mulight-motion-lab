@@ -1,3 +1,5 @@
+<img src="branding/readme.png" width="230" alt="沐光实验室">
+
 # 沐光实验室 · 3D 腰髋练习
 
 [打开互动练习](https://heymulight.com/mulight-motion-lab/) · [横屏预演](https://heymulight.com/mulight-motion-lab/stage.html) · [参考资料与署名](assets/credits.txt)
